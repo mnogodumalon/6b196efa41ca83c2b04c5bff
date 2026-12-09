@@ -1,0 +1,761 @@
+{
+  "appgroup_id": "6b196efa41ca83c2b04c5bff",
+  "appgroup_name": "Probestunden-Buchung Musikschule",
+  "apps": {
+    "lehrkraefte": {
+      "app_id": "6b196ed022b492ee9897f8ed",
+      "name": "Lehrkräfte",
+      "main": false,
+      "controls": {
+        "lehrkraft_vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/controls/lehrkraft_vorname",
+          "identifier": "lehrkraft_vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "lehrkraft_nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/controls/lehrkraft_nachname",
+          "identifier": "lehrkraft_nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "lehrkraft_email": {
+          "kind": "emailcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/controls/lehrkraft_email",
+          "identifier": "lehrkraft_email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "instrumente": {
+          "kind": "multiplecheckboxlookupcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/controls/instrumente",
+          "identifier": "instrumente",
+          "label": "Unterrichtete Instrumente",
+          "type": "multiplelookup",
+          "subtype": "checkbox",
+          "fulltype": "multiplelookup/checkbox",
+          "description": "Arbitrary number of selected options out of multiple available ones.\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be a list of keys from this `lookup_data` attribute.\n\nDisplayed as multiple checkbox fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "klavier": "Klavier",
+            "gitarre": "Gitarre",
+            "geige": "Geige",
+            "schlagzeug": "Schlagzeug",
+            "gesang": "Gesang"
+          },
+          "lookup_items": {
+            "klavier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Klavier",
+              "translations": null
+            },
+            "gitarre": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gitarre",
+              "translations": null
+            },
+            "geige": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Geige",
+              "translations": null
+            },
+            "schlagzeug": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Schlagzeug",
+              "translations": null
+            },
+            "gesang": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gesang",
+              "translations": null
+            }
+          }
+        },
+        "aktiv": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/controls/aktiv",
+          "identifier": "aktiv",
+          "label": "Aktiv",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "probestundenzeiten": {
+      "app_id": "6b196ed7bd42595e2654571f",
+      "name": "Probestundenzeiten",
+      "main": false,
+      "controls": {
+        "lehrkraft": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed7bd42595e2654571f/controls/lehrkraft",
+          "identifier": "lehrkraft",
+          "label": "Lehrkraft",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Lehrkräfte' with the id `6b196ed022b492ee9897f8ed` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b196ed022b492ee9897f8ed/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed",
+          "on_delete": null
+        },
+        "wochentag": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed7bd42595e2654571f/controls/wochentag",
+          "identifier": "wochentag",
+          "label": "Wochentag",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "montag": "Montag",
+            "dienstag": "Dienstag",
+            "mittwoch": "Mittwoch",
+            "donnerstag": "Donnerstag",
+            "freitag": "Freitag",
+            "samstag": "Samstag"
+          },
+          "lookup_items": {
+            "montag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Montag",
+              "translations": null
+            },
+            "dienstag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Dienstag",
+              "translations": null
+            },
+            "mittwoch": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Mittwoch",
+              "translations": null
+            },
+            "donnerstag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Donnerstag",
+              "translations": null
+            },
+            "freitag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Freitag",
+              "translations": null
+            },
+            "samstag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Samstag",
+              "translations": null
+            }
+          }
+        },
+        "startzeit": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed7bd42595e2654571f/controls/startzeit",
+          "identifier": "startzeit",
+          "label": "Startzeit",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "dauer_minuten": {
+          "kind": "numbercontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed7bd42595e2654571f/controls/dauer_minuten",
+          "identifier": "dauer_minuten",
+          "label": "Dauer in Minuten",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        }
+      }
+    },
+    "sperrzeiten": {
+      "app_id": "6b196ed9980420fe49b1bbdf",
+      "name": "Sperrzeiten",
+      "main": false,
+      "controls": {
+        "bezeichnung": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed9980420fe49b1bbdf/controls/bezeichnung",
+          "identifier": "bezeichnung",
+          "label": "Bezeichnung",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "art": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed9980420fe49b1bbdf/controls/art",
+          "identifier": "art",
+          "label": "Art",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "schulferien": "Schulferien",
+            "feiertag": "Feiertag"
+          },
+          "lookup_items": {
+            "schulferien": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Schulferien",
+              "translations": null
+            },
+            "feiertag": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Feiertag",
+              "translations": null
+            }
+          }
+        },
+        "startdatum": {
+          "kind": "datecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed9980420fe49b1bbdf/controls/startdatum",
+          "identifier": "startdatum",
+          "label": "Startdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "enddatum": {
+          "kind": "datecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196ed9980420fe49b1bbdf/controls/enddatum",
+          "identifier": "enddatum",
+          "label": "Enddatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "probestunden_buchungen": {
+      "app_id": "6b196edc9c3352eee674887b",
+      "name": "Probestunden-Buchungen",
+      "main": false,
+      "controls": {
+        "instrument": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/instrument",
+          "identifier": "instrument",
+          "label": "Instrument",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "klavier": "Klavier",
+            "gitarre": "Gitarre",
+            "geige": "Geige",
+            "schlagzeug": "Schlagzeug",
+            "gesang": "Gesang"
+          },
+          "lookup_items": {
+            "klavier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Klavier",
+              "translations": null
+            },
+            "gitarre": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gitarre",
+              "translations": null
+            },
+            "geige": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Geige",
+              "translations": null
+            },
+            "schlagzeug": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Schlagzeug",
+              "translations": null
+            },
+            "gesang": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gesang",
+              "translations": null
+            }
+          }
+        },
+        "lehrkraft": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/lehrkraft",
+          "identifier": "lehrkraft",
+          "label": "Lehrkraft",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Lehrkräfte' with the id `6b196ed022b492ee9897f8ed` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b196ed022b492ee9897f8ed/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b196ed022b492ee9897f8ed",
+          "on_delete": null
+        },
+        "termin": {
+          "kind": "datetimeminutecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/termin",
+          "identifier": "termin",
+          "label": "Termin der Probestunde",
+          "type": "date",
+          "subtype": "datetimeminute",
+          "fulltype": "date/datetimeminute",
+          "description": "A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`).\n\nFor example: `2000-02-29T11:30`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "schueler_vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/schueler_vorname",
+          "identifier": "schueler_vorname",
+          "label": "Vorname des Schülers",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "schueler_nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/schueler_nachname",
+          "identifier": "schueler_nachname",
+          "label": "Nachname des Schülers",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "geburtsdatum": {
+          "kind": "datecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/geburtsdatum",
+          "identifier": "geburtsdatum",
+          "label": "Geburtsdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "vorkenntnisse": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/vorkenntnisse",
+          "identifier": "vorkenntnisse",
+          "label": "Vorkenntnisse",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "keine": "Keine",
+            "etwas": "Etwas",
+            "fortgeschritten": "Fortgeschritten"
+          },
+          "lookup_items": {
+            "keine": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Keine",
+              "translations": null
+            },
+            "etwas": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Etwas",
+              "translations": null
+            },
+            "fortgeschritten": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Fortgeschritten",
+              "translations": null
+            }
+          }
+        },
+        "bisher_gespielt": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/bisher_gespielt",
+          "identifier": "bisher_gespielt",
+          "label": "Was wurde bisher gespielt? (nur bei fortgeschritten)",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "email": {
+          "kind": "emailcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/email",
+          "identifier": "email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "telefon": {
+          "kind": "telcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/telefon",
+          "identifier": "telefon",
+          "label": "Telefon",
+          "type": "string",
+          "subtype": "tel",
+          "fulltype": "string/tel",
+          "description": "A valid telephone number (or `null`/`None`). Might include country prefix and should include area code.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "eb_vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/eb_vorname",
+          "identifier": "eb_vorname",
+          "label": "Vorname des Erziehungsberechtigten",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "eb_nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/eb_nachname",
+          "identifier": "eb_nachname",
+          "label": "Nachname des Erziehungsberechtigten",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "einverstaendnis": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/einverstaendnis",
+          "identifier": "einverstaendnis",
+          "label": "Ich bestätige, dass der Erziehungsberechtigte einverstanden ist",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "status": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/status",
+          "identifier": "status",
+          "label": "Status der Buchung",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "gebucht": "Gebucht",
+            "abgesagt": "Abgesagt",
+            "abgelehnt": "Abgelehnt"
+          },
+          "lookup_items": {
+            "gebucht": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gebucht",
+              "translations": null
+            },
+            "abgesagt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgesagt",
+              "translations": null
+            },
+            "abgelehnt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgelehnt",
+              "translations": null
+            }
+          }
+        },
+        "stattgefunden": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/stattgefunden",
+          "identifier": "stattgefunden",
+          "label": "Probestunde hat stattgefunden",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "vertrag_abgeschlossen": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b196edc9c3352eee674887b/controls/vertrag_abgeschlossen",
+          "identifier": "vertrag_abgeschlossen",
+          "label": "Danach wurde ein Vertrag abgeschlossen",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Lehrkräfte",
+      "Probestundenzeiten",
+      "Sperrzeiten",
+      "Probestunden-Buchungen"
+    ]
+  }
+}

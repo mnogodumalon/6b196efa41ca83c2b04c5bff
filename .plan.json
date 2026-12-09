@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Interessierte buchen online ohne Anmeldung eine kostenlose 30-Minuten-Probestunde: erst Instrument, dann nur passende Lehrkräfte, dann nur deren freie Termine. Dabei gelten Fristen (frühestens 48 Stunden vorher, höchstens 6 Wochen im Voraus), Sperrzeiten für Ferien und Feiertage, keine Doppelbuchung und Mindestalter (Schlagzeug ab 8, sonst ab 5). Unter 18 Jahren werden Erziehungsberechtigter und Einverständnis verlangt, bei Vorkenntnissen „fortgeschritten“ ein Freitext. Pro Kind und Instrument gibt es nur eine Probestunde, sonst wird die Buchung abgelehnt. Im Büro pflegt man Lehrkräfte, Zeiten und Sperrzeiten, sieht die Probestunden je Lehrkraft und Woche und markiert, ob sie stattfand und ob ein Vertrag folgte.",
+    "outside_users": [
+      {
+        "who": "Interessierte (Schüler bzw. Eltern)",
+        "does": "buchen online eine kostenlose Probestunde mit Instrument, Lehrkraft und freiem Termin"
+      }
+    ],
+    "roles": [
+      "Büro-Team der Musikschule"
+    ],
+    "main_tasks": [
+      "Probestundenzeiten und Sperrzeiten pflegen",
+      "Probestunden je Lehrkraft und Woche ansehen",
+      "Markieren, ob die Probestunde stattfand und ob ein Vertrag folgte"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Büro-Team der Musikschule",
+        "role": "datenverarbeitung",
+        "apps": [
+          "lehrkraefte",
+          "probestundenzeiten",
+          "sperrzeiten",
+          "probestunden_buchungen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "probestunde-buchen",
+      "purpose": "Interessierte wählen zuerst das Instrument, sehen dann nur die Lehrkräfte, die dieses Instrument unterrichten, und danach nur deren freie 30-Minuten-Termine. Bereits gebuchte Termine und Sperrzeiten (Schulferien, Feiertage) werden ohne persönliche Daten als nicht verfügbar gezeigt. Danach tragen sie Schüler, Geburtsdatum, Vorkenntnisse, E-Mail und Telefon ein. Bei Schülern unter 18 Jahren kommen Erziehungsberechtigter und Einverständnis dazu, bei Vorkenntnissen „fortgeschritten“ ein Freitext.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "lehrkraefte",
+          "columns": [
+            "lehrkraft_vorname",
+            "lehrkraft_nachname",
+            "instrumente"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "instrumente",
+                "op": "eq",
+                "value": "answer:instrument"
+              },
+              {
+                "field": "aktiv",
+                "op": "eq",
+                "value": "true"
+              }
+            ]
+          },
+          "max_records": null
+        },
+        {
+          "entity": "probestundenzeiten",
+          "columns": [
+            "lehrkraft",
+            "wochentag",
+            "startzeit",
+            "dauer_minuten"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "lehrkraft",
+                "op": "eq",
+                "value": "answer:lehrkraft"
+              }
+            ]
+          },
+          "max_records": null
+        },
+        {
+          "entity": "sperrzeiten",
+          "columns": [
+            "bezeichnung",
+            "art",
+            "startdatum",
+            "enddatum"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "enddatum",
+                "op": "gte",
+                "value": {
+                  "rel": "today"
+                }
+              }
+            ]
+          },
+          "max_records": null
+        },
+        {
+          "entity": "probestunden_buchungen",
+          "columns": [
+            "lehrkraft",
+            "termin",
+            "status"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "gebucht"
+              },
+              {
+                "field": "termin",
+                "op": "gte",
+                "value": {
+                  "rel": "now"
+                }
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "probestunden_buchungen",
+          "fields": {
+            "instrument": "user",
+            "lehrkraft": "picked",
+            "termin": "user",
+            "schueler_vorname": "user",
+            "schueler_nachname": "user",
+            "geburtsdatum": "user",
+            "vorkenntnisse": "user",
+            "bisher_gespielt": "user",
+            "email": "user",
+            "telefon": "user",
+            "eb_vorname": "user",
+            "eb_nachname": "user",
+            "einverstaendnis": "user"
+          },
+          "fixed": {
+            "status": "gebucht"
+          },
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "bisher_gespielt",
+              "when": "vorkenntnisse",
+              "values": [
+                "fortgeschritten"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "eb_vorname",
+              "when": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "eb_nachname",
+              "when": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "einverstaendnis",
+              "when": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt",
+              "required": true,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "probestunden_buchungen",
+        "fields": [
+          {
+            "key": "instrument",
+            "required": true
+          },
+          {
+            "key": "termin",
+            "required": true,
+            "taken": {
+              "with": [
+                "lehrkraft"
+              ],
+              "statusField": "status",
+              "free": [
+                "abgesagt",
+                "abgelehnt"
+              ]
+            },
+            "window": {
+              "earliestHours": 48,
+              "latestDays": 42
+            }
+          },
+          {
+            "key": "schueler_vorname",
+            "required": true
+          },
+          {
+            "key": "schueler_nachname",
+            "required": true
+          },
+          {
+            "key": "geburtsdatum",
+            "required": true
+          },
+          {
+            "key": "vorkenntnisse",
+            "required": true
+          },
+          {
+            "key": "bisher_gespielt",
+            "required": true,
+            "when": {
+              "field": "vorkenntnisse",
+              "values": [
+                "fortgeschritten"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "eb_vorname",
+            "required": true,
+            "when": {
+              "field": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt"
+            }
+          },
+          {
+            "key": "eb_nachname",
+            "required": true,
+            "when": {
+              "field": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt"
+            }
+          },
+          {
+            "key": "einverstaendnis",
+            "required": true,
+            "when": {
+              "field": "geburtsdatum",
+              "values": [
+                "18"
+              ],
+              "op": "lt"
+            }
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "lehrkraft",
+        "subject": {
+          "entity": "lehrkraefte",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [
+            {
+              "field": "aktiv",
+              "value": true
+            }
+          ],
+          "maxRecords": null,
+          "title": "lehrkraft_nachname",
+          "body": [
+            "lehrkraft_vorname"
+          ],
+          "scopedByDoor": false,
+          "answers": [
+            {
+              "field": "instrumente",
+              "answer": "instrument"
+            }
+          ]
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": {
+          "columns": [
+            "termin",
+            "status"
+          ],
+          "by": "shown",
+          "ref": "lehrkraft"
+        },
+        "reads": {
+          "lehrkraefte": [
+            "aktiv",
+            "instrumente"
+          ],
+          "probestunden_buchungen": [
+            "lehrkraft",
+            "termin",
+            "status"
+          ],
+          "probestundenzeiten": [
+            "lehrkraft"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "customBlocks": [
+          {
+            "id": "freie_termine",
+            "kind": "display",
+            "binds": "",
+            "fields": [],
+            "uses": [
+              "probestundenzeiten",
+              "sperrzeiten",
+              "probestunden_buchungen"
+            ],
+            "place": "after"
+          }
+        ],
+        "choices": []
+      },
+      "brief": "# Public page `probestunde-buchen` — you draw its view\nInteressierte wählen zuerst das Instrument, sehen dann nur die Lehrkräfte, die dieses Instrument unterrichten, und danach nur deren freie 30-Minuten-Termine. Bereits gebuchte Termine und Sperrzeiten (Schulferien, Feiertage) werden ohne persönliche Daten als nicht verfügbar gezeigt. Danach tragen sie Schüler, Geburtsdatum, Vorkenntnisse, E-Mail und Telefon ein. Bei Schülern unter 18 Jahren kommen Erziehungsberechtigter und Einverständnis dazu, bei Vorkenntnissen „fortgeschritten“ ein Freitext.\n\n## Your hook — everything the page DOES is in it\n`import { useProbestundeBuchenPage } from '@/lib/journey/pages/ProbestundeBuchen';` then `const page = useProbestundeBuchenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/ProbestundeBuchenView.tsx` with `export default function ProbestundeBuchenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`ProbestundeBuchenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `probestunden_buchungen`, through `page.entry`\n- `instrument` „Instrument“ (required): `<Bound form={page.entry.form} name=… />`\n- `termin` „Termin der Probestunde“ (required): `<Bound form={page.entry.form} name=… />`\n- `schueler_vorname` „Vorname des Schülers“ (required): `<Bound form={page.entry.form} name=… />`\n- `schueler_nachname` „Nachname des Schülers“ (required): `<Bound form={page.entry.form} name=… />`\n- `geburtsdatum` „Geburtsdatum“ (required): `<Bound form={page.entry.form} name=… />`\n- `vorkenntnisse` „Vorkenntnisse“ (required): `<Bound form={page.entry.form} name=… />`\n- `bisher_gespielt` „Was wurde bisher gespielt? (nur bei fortgeschritten)“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- `telefon` „Telefon“ (required): `<Bound form={page.entry.form} name=… />`\n- `eb_vorname` „Vorname des Erziehungsberechtigten“ (required): `<Bound form={page.entry.form} name=… />`\n- `eb_nachname` „Nachname des Erziehungsberechtigten“ (required): `<Bound form={page.entry.form} name=… />`\n- `einverstaendnis` „Ich bestätige, dass der Erziehungsberechtigte einverstanden ist“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## The `lehrkraefte` record the entry is about\n- When `page.entry.needsPick`, the visitor picks one of `page.entry.subjects` FIRST — draw them as the reference's subject choice does (`role=\"radio\"` buttons, `aria-checked={page.entry.picked === r.id}`, `onClick={() => page.entry.pick(r.id)}`) and mark it when `page.entry.tried && !page.entry.subject`. Without the pick the send refuses — a page that does not draw it can never be sent.\n- `page.entry.subject` is the picked or shown record — show its name where the entry speaks of it.\n- The choice narrows by the visitor's answer to `instrument`: draw that field FIRST on the same step, the choice after it; while `page.entry.subjectNote` is set, show it where the choices stand (the hook offers none before the answer).\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is ALWAYS set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it exactly like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n## Lists beside the main part — `page.lists`\n- `page.lists.probestundenzeiten` „Probestundenzeiten“: `.records` (already narrowed to the linked record and ordered), `.text(r, key)` for a value — a reference reads as its record's name; it shows only the records of the „Lehrkraft“ the visitor picks — draw it NEXT TO that choice, and while `.waits` is set show that sentence instead of the rows\n- `page.lists.sperrzeiten` „Sperrzeiten“: `.records` (already narrowed to the linked record and ordered), `.text(r, key)` for a value — a reference reads as its record's name\n- Every list here is part of the plan: draw each one, its wrapper with `data-display=\"<entity>\"` and each row with `data-display-row={r.id}` — the build walks the page and proves what the list shows (V2 on 0.0.678: a view left out the teacher's times, and the date was picked blind).\n- Draw these records as they come — never filter, match or regroup them yourself: a reference's text is a display name, not a key (G5 on 0.0.670: a view matched it against the title and showed no programme at all).\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/ProbestundeBuchenView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "buchung-pruefen",
+      "purpose": "Läuft bei jeder neuen Probestunden-Buchung und lehnt sie ab, wenn eine Regel verletzt ist: Das Kind (Vorname, Nachname, Geburtsdatum) hat für dasselbe Instrument schon eine Probestunde, die nicht abgesagt oder abgelehnt ist. Oder der Termin ist schon von einer früheren Buchung belegt. Oder der Termin liegt in einer Sperrzeit. Oder das Alter liegt unter 8 Jahren bei Schlagzeug bzw. unter 5 Jahren bei den anderen Instrumenten. Die frühere Buchung gewinnt immer. Kein eingetragener Wert wird verändert, nur der Status wird gesetzt."
+    },
+    {
+      "id": "probestunden-vortag-mail",
+      "purpose": "Sendet täglich eine Sammelmail an das Büro (Schlüsselinhaber) mit allen gebuchten Probestunden des nächsten Tages je Lehrkraft, mit Termin, Instrument und Schülername. Eine Mail pro Lauf, keine Datenänderung."
+    },
+    {
+      "id": "probestunden-buchungen-doppelt-verhindern",
+      "purpose": "Führt in probestunden_buchungen einen später angelegten Datensatz mit derselben „Termin der Probestunde“ in den früheren zusammen (fehlende Werte übernehmen) und löscht dann den späteren — der frühere gilt"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Lehrkräfte, feste Probestundenzeiten und Sperrzeiten im Büro pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Im Büro alle Probestunden pro Lehrkraft ansehen",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Markieren, ob die Probestunde stattgefunden hat und ob ein Vertrag kam",
+      "feature": "record_form"
+    }
+  ],
+  "ownership": {
+    "probestunden_buchungen": {
+      "status": "tool:buchung-pruefen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Probestunden der aktuellen Woche je Lehrkraft, nach Termin sortiert",
+      "Kommende gebuchte Probestunden",
+      "Offene Markierungen: Probestunde vorbei, aber „stattgefunden“ noch nicht gesetzt",
+      "Anzahl Verträge nach Probestunde"
+    ],
+    "hints": [
+      "Buchungen kommen über die öffentliche Seite, das Büro bearbeitet sie nur nach",
+      "Abgelehnte Buchungen (schon eine Probestunde je Instrument) bleiben zur Kontrolle sichtbar"
+    ],
+    "views": [],
+    "writes": [
+      {
+        "entity": "probestunden_buchungen",
+        "fields": [
+          "stattgefunden",
+          "vertrag_abgeschlossen"
+        ],
+        "how": "inline",
+        "rule": ""
+      }
+    ],
+    "wishes": []
+  }
+}

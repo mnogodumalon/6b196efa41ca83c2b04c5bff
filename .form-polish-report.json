@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Lehrkräfte": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "aktiv"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten der Lehrkräfte ohne numerische Felder oder Datumspaare, daher keine Formeln."
+    },
+    "Probestundenzeiten": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Datumspaar oder Preisfeld, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Sperrzeiten": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "startdatum",
+        "enddatum"
+      ],
+      "computed_keys": [
+        "_sperrzeit_dauer_tage"
+      ],
+      "reason": "Startdatum and enddatum form a date pair, so a duration in days is computed on a virtual key; there is no price or quantity field for further formulas."
+    },
+    "Probestunden-Buchungen": {
+      "placeholders_set": 9,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es keine numerischen Felder oder Datumspaare gibt; nur der Status startet als Gebucht."
+    }
+  }
+}

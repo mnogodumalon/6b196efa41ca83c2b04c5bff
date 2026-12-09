@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "probestunde-buchen",
+      "component": "designed/ProbestundeBuchen",
+      "title": "Kostenlose Probestunde buchen",
+      "endpoints": [
+        {
+          "entity": "lehrkraefte",
+          "op": "list",
+          "fields": [
+            "lehrkraft_vorname",
+            "lehrkraft_nachname",
+            "instrumente",
+            "aktiv"
+          ],
+          "scope": "r.v_aktiv == True",
+          "scope_description": "Aktiv ist „true“"
+        },
+        {
+          "entity": "probestundenzeiten",
+          "op": "list",
+          "fields": [
+            "lehrkraft",
+            "wochentag",
+            "startzeit",
+            "dauer_minuten"
+          ]
+        },
+        {
+          "entity": "sperrzeiten",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "art",
+            "startdatum",
+            "enddatum"
+          ],
+          "scope": "r.v_enddatum >= today()",
+          "scope_description": "Enddatum ab heute"
+        },
+        {
+          "entity": "probestunden_buchungen",
+          "op": "list",
+          "fields": [
+            "lehrkraft",
+            "termin",
+            "status"
+          ],
+          "scope": "r.v_status == 'gebucht' and r.v_termin >= now()",
+          "scope_description": "Status der Buchung ist „Gebucht“ und Termin der Probestunde ab jetzt"
+        },
+        {
+          "entity": "probestunden_buchungen",
+          "op": "create",
+          "fields": [
+            "instrument",
+            "lehrkraft",
+            "termin",
+            "schueler_vorname",
+            "schueler_nachname",
+            "geburtsdatum",
+            "vorkenntnisse",
+            "bisher_gespielt",
+            "email",
+            "telefon",
+            "eb_vorname",
+            "eb_nachname",
+            "einverstaendnis"
+          ],
+          "preset_fields": {
+            "status": "gebucht"
+          },
+          "typed": [
+            "instrument",
+            "termin",
+            "schueler_vorname",
+            "geburtsdatum",
+            "vorkenntnisse",
+            "bisher_gespielt",
+            "email",
+            "telefon",
+            "eb_vorname",
+            "eb_nachname",
+            "einverstaendnis"
+          ]
+        }
+      ]
+    }
+  ]
+}
